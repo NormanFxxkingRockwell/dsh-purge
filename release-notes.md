@@ -1,3 +1,25 @@
+# 1.1.72
+
+## 中文
+
+- 版本 **1.1.72**：适配 **DeepSeek Harness 0.3.0-rc.3**（npm 宿主包），同时保留 0.2.x 行为。
+- 新增 `lib/host-adapt-030.js`：为迁移到新包/新文案的补丁追加 0.3.0 锚点（#11 #12 #13 #14 #17 #18 #32 #33 #35 #37 #40 #53 #57 #62 #68 #72 #73 #74 #82 #87）。
+- 目标映射：新增 `harness-dev-context`；`dsh-tools` 追加拆分出的 `lib/*.js` chunk；`dsh-tools-ptc` 追加 `dsh-tool-registry-ptc`；`deliverables-prompt` 优先新包 `dsh-deliverable-file-references`；内置预设同时覆盖 `dsh-sdk-preset/presets/*.patch.yml`。
+- #32/#53 web-surface 提示词迁到 `dsh-harness-dev-context`；#54 提示词迁到 `dsh-deliverable-file-references`；#60 PTC 工具迁到 `dsh-tool-registry-ptc`；#62 fail-open 逻辑迁到 `dsh-tools` 的共享 chunk。
+- 0.3.0 已移除或已内置的补丁（#55 #56 #77 #80 #88，以及仅在用户自建预设存在时才可用的 #28 #71 #76）标为可选/跳过，不再阻塞应用。
+- #73 改用独立 marker，修复与 #70 共用 marker 导致镜像行残留还显示「已应用」；#12 跟随 rc.3 新的 ask 提示句；#57 补上 `openai-responses-shared.js` 的 `instructionRole`。
+- 桌面端适配：识别 `aoqiHarness.exe`、安装路径与数据目录，并让 identity / surface 两套桌面探测同时接受 `aoqiHarness` 品牌。
+
+## English
+
+- **1.1.72**: adapts to **DeepSeek Harness 0.3.0-rc.3** npm host packages while keeping 0.2.x behavior.
+- New `lib/host-adapt-030.js` appends 0.3.0 anchors to migrated patches (#11 #12 #13 #14 #17 #18 #32 #33 #35 #37 #40 #53 #57 #62 #68 #72 #73 #74 #82 #87).
+- Target map: added `harness-dev-context`; `dsh-tools` now includes split `lib/*.js` chunks; `dsh-tools-ptc` includes `dsh-tool-registry-ptc`; `deliverables-prompt` prefers `dsh-deliverable-file-references`; built-in presets also cover `dsh-sdk-preset/presets/*.patch.yml`.
+- Web-surface prompt moved to `dsh-harness-dev-context` (#32/#53); deliverable prompt moved to `dsh-deliverable-file-references` (#54); PTC tools moved to `dsh-tool-registry-ptc` (#60); fail-open logic moved to the `dsh-tools` shared chunk (#62).
+- Patches for features removed or already shipped in 0.3.0 (#55 #56 #77 #80 #88, plus #28 #71 #76 that only apply with user-created presets) are optional/skipped and no longer block Apply.
+- #73 gets its own marker so the mirror line is no longer left behind as "applied" through #70's shared marker; #12 follows the new rc.3 ask sentence; #57 covers `instructionRole` in `openai-responses-shared.js`.
+- Desktop adaptation: recognizes `aoqiHarness.exe`, install paths, and data directories; both identity and surface desktop probes accept the `aoqiHarness` brand.
+
 # 1.1.71
 
 ## 中文
